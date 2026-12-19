@@ -1288,12 +1288,23 @@
             fetchAndRenderComments(activeReaderPost.id);
         }
 
-        // ============================================================================
+       // ============================================================================
         // 8. COORDINATOR PUBLISHING STUDIO & HTML5 CANVAS IMAGE COMPRESSION (1200px)
         // ============================================================================
         async function openStudioModal() {
-            document.getElementById('studioModal').classList.remove('hidden');
-            document.getElementById('studioLoginError').classList.add('hidden');
+            const modal = document.getElementById('studioModal');
+            const errEl = document.getElementById('studioLoginError');
+            const editorView = document.getElementById('studioEditorView');
+            const loginView = document.getElementById('studioLoginView');
+            const logoutBtn = document.getElementById('studioLogoutBtn');
+
+            if (!modal) {
+                console.error('studioModal element is missing from journal.html');
+                return;
+            }
+
+            modal.classList.remove('hidden');
+            if (errEl) errEl.classList.add('hidden');
 
             if (supabaseClient) {
                 try {
@@ -1305,66 +1316,90 @@
                 } catch (e) {}
             }
 
-            document.getElementById('studioEditorView').classList.add('hidden');
-            document.getElementById('studioLoginView').classList.remove('hidden');
-            document.getElementById('studioLogoutBtn').classList.add('hidden');
+            if (editorView) editorView.classList.add('hidden');
+            if (loginView) loginView.classList.remove('hidden');
+            if (logoutBtn) logoutBtn.classList.add('hidden');
         }
 
         function closeStudioModal() {
-            document.getElementById('studioModal').classList.add('hidden');
+            const modal = document.getElementById('studioModal');
+            if (modal) modal.classList.add('hidden');
         }
 
         async function handleStudioLogin(e) {
             e.preventDefault();
-            const email = document.getElementById('studioEmail').value.trim();
-            const password = document.getElementById('studioPassword').value.trim();
+            const emailEl = document.getElementById('studioEmail');
+            const passwordEl = document.getElementById('studioPassword');
             const errEl = document.getElementById('studioLoginError');
             const btn = document.getElementById('studioLoginBtn');
-            errEl.classList.add('hidden');
+
+            const email = emailEl ? emailEl.value.trim() : '';
+            const password = passwordEl ? passwordEl.value.trim() : '';
+            if (errEl) errEl.classList.add('hidden');
 
             if (!supabaseClient) {
-                errEl.textContent = 'Service Supabase indisponible.';
-                errEl.classList.remove('hidden');
+                if (errEl) {
+                    errEl.textContent = 'Service Supabase indisponible.';
+                    errEl.classList.remove('hidden');
+                }
                 return;
             }
 
-            const origHtml = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Authentification...</span>`;
+            const origHtml = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Authentification...</span>`;
+            }
 
             try {
                 const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-                btn.disabled = false;
-                btn.innerHTML = origHtml;
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = origHtml;
+                }
 
                 if (error || !data || !data.session) {
-                    errEl.textContent = 'Identifiants invalides. Accès réservé au Comité Éditorial AGORA.';
-                    errEl.classList.remove('hidden');
+                    if (errEl) {
+                        errEl.textContent = 'Identifiants invalides. Accès réservé au Comité Éditorial AGORA.';
+                        errEl.classList.remove('hidden');
+                    }
                     return;
                 }
                 unlockStudioEditor();
             } catch (err) {
-                btn.disabled = false;
-                btn.innerHTML = origHtml;
-                errEl.textContent = 'Erreur réseau lors de la connexion.';
-                errEl.classList.remove('hidden');
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = origHtml;
+                }
+                if (errEl) {
+                    errEl.textContent = 'Erreur réseau lors de la connexion.';
+                    errEl.classList.remove('hidden');
+                }
             }
         }
 
         function unlockStudioEditor() {
-            document.getElementById('studioLoginView').classList.add('hidden');
-            document.getElementById('studioEditorView').classList.remove('hidden');
-            document.getElementById('studioLogoutBtn').classList.remove('hidden');
-            renderStudioManageList();
+            const loginView = document.getElementById('studioLoginView');
+            const editorView = document.getElementById('studioEditorView');
+            const logoutBtn = document.getElementById('studioLogoutBtn');
+
+            if (loginView) loginView.classList.add('hidden');
+            if (editorView) editorView.classList.remove('hidden');
+            if (logoutBtn) logoutBtn.classList.remove('hidden');
+            if (typeof renderStudioManageList === 'function') renderStudioManageList();
         }
 
         async function handleStudioLogout() {
             if (supabaseClient) {
                 try { await supabaseClient.auth.signOut(); } catch (e) {}
             }
-            document.getElementById('studioEditorView').classList.add('hidden');
-            document.getElementById('studioLoginView').classList.remove('hidden');
-            document.getElementById('studioLogoutBtn').classList.add('hidden');
+            const editorView = document.getElementById('studioEditorView');
+            const loginView = document.getElementById('studioLoginView');
+            const logoutBtn = document.getElementById('studioLogoutBtn');
+
+            if (editorView) editorView.classList.add('hidden');
+            if (loginView) loginView.classList.remove('hidden');
+            if (logoutBtn) logoutBtn.classList.add('hidden');
         }
 
         // Client-Side HTML5 Canvas Compression (Max Width 1200px, JPEG quality 0.78)
