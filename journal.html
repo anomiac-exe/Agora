@@ -1784,6 +1784,53 @@
             }
             fetchJournalPosts();
         });
+
+        <!-- Coordinator Publishing Studio Modal -->
+<div id="studioModal" class="hidden fixed inset-0 z-[90] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-[#242134] border border-[#E9D9B7]/50 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden my-auto">
+        <!-- Header -->
+        <div class="p-4 sm:p-6 border-b border-[#D8B8C8]/25 bg-[#1D192B] flex items-center justify-between gap-3">
+            <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-[#D8B8C8] block">AGORA • LES CAHIERS</span>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#FAF6F0]">Studio de Publication</h3>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="studioLogoutBtn" type="button" onclick="handleStudioLogout()" class="hidden px-3 py-1.5 rounded-lg border border-rose-400/40 text-rose-200 hover:bg-rose-500/15 font-mono text-xs cursor-pointer">
+                    Déconnexion
+                </button>
+                <button type="button" onclick="closeStudioModal()" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 text-[#FAF6F0] flex items-center justify-center cursor-pointer">
+                    ✕
+                </button>
+            </div>
+        </div>
+
+        <!-- Login View -->
+        <div id="studioLoginView" class="p-6 sm:p-10 flex items-center justify-center overflow-y-auto">
+            <form onsubmit="handleStudioLogin(event)" class="max-w-md w-full space-y-4 bg-[#34304A]/80 border border-[#D8B8C8]/30 rounded-2xl p-6">
+                <h4 class="font-serif text-2xl font-bold text-[#FAF6F0] text-center">Accès Comité Éditorial</h4>
+                <div>
+                    <label class="block text-xs font-mono uppercase text-[#E9D9B7] mb-1">Email Coordinateur</label>
+                    <input type="email" id="studioEmail" required placeholder="president@agora-ens.dz"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-[#242134] border border-[#D8B8C8]/30 focus:border-[#E9D9B7] focus:outline-none text-sm text-[#FAF6F0]">
+                </div>
+                <div>
+                    <label class="block text-xs font-mono uppercase text-[#E9D9B7] mb-1">Mot de Passe</label>
+                    <input type="password" id="studioPassword" required placeholder="••••••••"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-[#242134] border border-[#D8B8C8]/30 focus:border-[#E9D9B7] focus:outline-none text-sm text-[#FAF6F0]">
+                </div>
+                <p id="studioLoginError" class="hidden text-xs font-mono text-rose-300"></p>
+                <button type="submit" id="studioLoginBtn" class="w-full py-3 rounded-xl bg-[#E9D9B7] text-[#242134] font-bold text-xs uppercase tracking-wider hover:brightness-105 cursor-pointer">
+                    Se Connecter
+                </button>
+            </form>
+        </div>
+
+        <!-- Editor View -->
+        <div id="studioEditorView" class="hidden p-5 sm:p-7 overflow-y-auto flex-1 space-y-6">
+            <div id="studioManageList" class="space-y-3"></div>
+        </div>
+    </div>
+</div>
     </script>
 </body>
 </html>
